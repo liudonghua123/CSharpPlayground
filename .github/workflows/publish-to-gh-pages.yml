@@ -20,7 +20,7 @@ jobs:
         dotnet-version: '9.0.x'  # Match the project's target framework
 
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet workload restore && dotnet restore
 
     - name: Build
       run: dotnet build --no-restore

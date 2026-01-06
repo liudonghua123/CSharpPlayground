@@ -55,3 +55,6 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# the directory of build files via "dotnet publish -c Release -o output"
+output

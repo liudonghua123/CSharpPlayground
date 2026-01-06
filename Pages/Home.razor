@@ -1,7 +1,39 @@
 ﻿@page "/"
+@using CSharpPlayground.Services
+@inject CSharpCompilerService Compiler
 
-<PageTitle>Home</PageTitle>
+<PageTitle>C# Web Playground</PageTitle>
 
-<h1>Hello, world!</h1>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 20px;">
+    <h3>C# 基础演示</h3>
+    
+    <textarea @bind="code" style="height: 300px; font-family: monospace; padding: 10px; background: #1e1e1e; color: white;">
+    </textarea>
 
-Welcome to your new app.
+    <button @onclick="RunCode" disabled="@isLoading" style="padding: 10px; cursor: pointer;">
+        @(isLoading ? "正在初始化编译器..." : "运行代码")
+    </button>
+
+    <div style="background: #f0f0f0; padding: 10px; border: 1px solid #ccc; min-height: 100px; white-space: pre-wrap;">
+        <strong>控制台输出:</strong>
+        <hr />
+        @output
+    </div>
+</div>
+
+@code {
+    private string code = "using System;\n\nConsole.WriteLine(\"Hello, WebAssembly!\");\nConsole.WriteLine(\"1 + 1 = \" + (1 + 1));";
+    private string output = "";
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Compiler.Init();
+        isLoading = false;
+    }
+
+    private void RunCode()
+    {
+        output = Compiler.Execute(code);
+    }
+}

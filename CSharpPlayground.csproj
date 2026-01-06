@@ -4,6 +4,16 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <WasmEnableSIMD>false</WasmEnableSIMD>
+    <WasmFingerprint>false</WasmFingerprint>
+    <WasmEnableObjectBinding>true</WasmEnableObjectBinding>
+    <PublishTrimmed>false</PublishTrimmed>
+    <WasmEnableResourcesCaching>false</WasmEnableResourcesCaching>
+    <BlazorWebAssemblyPreserveCollationData>true</BlazorWebAssemblyPreserveCollationData>
+    <WasmEnableWebcil>false</WasmEnableWebcil>
+    <BlazorCacheBootResources>false</BlazorCacheBootResources>
+    <BlazorEnableCompression>false</BlazorEnableCompression>
+    <WasmEnableCompression>false</WasmEnableCompression>
   </PropertyGroup>
 
   <ItemGroup>
